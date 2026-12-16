@@ -17,9 +17,6 @@
   <!-- Dynamic Manifest Injection Placeholder -->
   <link id="pwa-manifest-link" rel="manifest" />
 
-  <!-- =====================================================================
-       SECTION 2: CSS STYLING
-       ===================================================================== -->
   <style>
     :root {
       --emerald-950: #022c22;
@@ -911,16 +908,14 @@
     You are currently offline. Viewing cached MAHALLU 360 schedule data.
   </div>
 
-  <!-- =====================================================================
-       SECTION 1: HTML DOCUMENT STRUCTURE
-       ===================================================================== -->
+  <!-- HEADER -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-box" onclick="navigate('home')">
         <div class="brand-emblem">360</div>
         <div>
-          <div class="brand-title">MAHALLU 360</div>
-          <div class="brand-sub ml-text">ചിലവിൽ മഹല്ല് സമ്മേളനം</div>
+          <div class="brand-title" id="header-app-name">MAHALLU 360</div>
+          <div class="brand-sub ml-text" id="header-app-sub">ചിലവിൽ മഹല്ല് സമ്മേളനം</div>
         </div>
       </div>
 
@@ -939,8 +934,8 @@
     <section id="view-home" class="view-section">
       <div class="hero-card">
         <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
-        <div class="hero-badge ml-text">കേരള മുസ്ലിം ജമാഅത്ത്</div>
-        <h1 class="hero-title ml-text">ചിലവിൽ മഹല്ല് സമ്മേളനം</h1>
+        <div class="hero-badge ml-text" id="hero-org">കേരള മുസ്ലിം ജമാഅത്ത്</div>
+        <h1 class="hero-title ml-text" id="hero-title">ചിലവിൽ മഹല്ല് സമ്മേളനം</h1>
         <p class="hero-subtitle">
           Welcome to <strong>MAHALLU 360</strong> — the official community portal for Chilavil Mahallu Sammelanam. Stay connected with live session schedules, speakers, and community updates.
         </p>
@@ -948,15 +943,15 @@
         <div class="hero-meta-grid">
           <div class="hero-meta-item">
             <div class="hero-meta-label">Conference Dates</div>
-            <div class="hero-meta-val">12 Dec – 29 Dec 2026</div>
+            <div class="hero-meta-val" id="hero-dates">12 Dec – 29 Dec 2026</div>
           </div>
           <div class="hero-meta-item">
             <div class="hero-meta-label">Main Venue</div>
-            <div class="hero-meta-val ml-text">ചിലവിൽ ജുമാ മസ്ജിദ് / സയ്യിദ് അലി ബാഫഖി നഗർ</div>
+            <div class="hero-meta-val ml-text" id="hero-venue">ചിലവിൽ ജുമാ മസ്ജിദ് / സയ്യിദ് അലി ബാഫഖി നഗർ</div>
           </div>
           <div class="hero-meta-item">
             <div class="hero-meta-label">Units Participating</div>
-            <div class="hero-meta-val">6 Mahallu Units</div>
+            <div class="hero-meta-val" id="hero-units-count">6 Mahallu Units</div>
           </div>
         </div>
 
@@ -966,14 +961,10 @@
         </div>
       </div>
 
-      <!-- Important Announcements -->
+      <!-- Important Announcements (Populated from JSON) -->
       <div class="announcement-box">
         <div class="announcement-title">Important Announcements</div>
-        <ul class="announcement-list ml-text">
-          <li><strong>12/12/2026 (6:30 PM):</strong> ഉദ്ഘാടന സമ്മേളനം &amp; പദ്ധതി അവതരണം — സയ്യിദ് ജലാലുദ്ദീൻ ജീലാനി വൈലത്തൂർ, ഷമീർ ഇർഫാനി.</li>
-          <li><strong>18/12/2026 (4:15 PM):</strong> സിയാറത്ത് &amp; പതാകജാഥ (ചിലവിൽ ജുമാ മസ്ജിദ് - സയ്യിദ് അലി ബാഫഖി നഗർ).</li>
-          <li><strong>29/12/2026 (6:30 PM):</strong> സമാപന പൊതുസമ്മേളനം — മുഖ്യപ്രഭാഷണം: വടശ്ശേരി ഹസൻ മുസ്‌ലിയാർ.</li>
-        </ul>
+        <ul class="announcement-list ml-text" id="home-announcements-list"></ul>
       </div>
 
       <!-- Upcoming Programmes Preview -->
@@ -993,7 +984,15 @@
       <div id="programme-timeline" class="timeline"></div>
     </section>
 
-    <!-- VIEW 3: REGISTER & ADMIN LOGIN -->
+    <!-- VIEW 3: COMMUNITY CHAT (Separate JS Module Mount) -->
+    <section id="view-chat" class="view-section hidden">
+      <div class="section-header">
+        <h2 class="section-title">Community Chat</h2>
+      </div>
+      <div id="chat-module-mount"></div>
+    </section>
+
+    <!-- VIEW 4: REGISTER & ADMIN LOGIN -->
     <section id="view-register" class="view-section hidden">
       <div class="card" style="max-width: 560px; margin: 0 auto;">
         <div class="auth-tabs">
@@ -1049,12 +1048,12 @@
       </div>
     </section>
 
-    <!-- VIEW 4: REGISTERED USER PROFILE -->
+    <!-- VIEW 5: REGISTERED USER PROFILE -->
     <section id="view-profile" class="view-section hidden">
       <div id="profile-content" style="max-width: 600px; margin: 0 auto;"></div>
     </section>
 
-    <!-- VIEW 5: ADMIN DASHBOARD -->
+    <!-- VIEW 6: ADMIN DASHBOARD -->
     <section id="view-admin-dashboard" class="view-section hidden">
       <div class="section-header">
         <h2 class="section-title">Admin Dashboard</h2>
@@ -1073,7 +1072,7 @@
       </div>
     </section>
 
-    <!-- VIEW 6: ADMIN USER MANAGEMENT -->
+    <!-- VIEW 7: ADMIN USER MANAGEMENT -->
     <section id="view-admin-users" class="view-section hidden">
       <div class="section-header">
         <h2 class="section-title">User Management</h2>
@@ -1109,12 +1108,12 @@
       </div>
     </section>
 
-    <!-- VIEW 7: ADMIN PROGRAMME MANAGEMENT -->
+    <!-- VIEW 8: ADMIN PROGRAMME MANAGEMENT -->
     <section id="view-admin-programmes" class="view-section hidden">
       <div class="section-header">
         <h2 class="section-title">Programme Management</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="seedDefaultProgrammesToFirestore()">Sync PDF Schedule to Cloud</button>
+          <button class="btn btn-outline btn-sm" onclick="seedDefaultProgrammesToFirestore()">Sync JSON Schedule to Cloud</button>
           <button class="btn btn-gold btn-sm" onclick="openProgrammeModal()">+ Add Programme</button>
         </div>
       </div>
@@ -1136,7 +1135,7 @@
       </div>
     </section>
 
-    <!-- VIEW 8: ADMIN UNIT MANAGEMENT -->
+    <!-- VIEW 9: ADMIN UNIT MANAGEMENT -->
     <section id="view-admin-units" class="view-section hidden">
       <div class="section-header">
         <h2 class="section-title">Unit Management</h2>
@@ -1161,7 +1160,7 @@
       </div>
     </section>
 
-    <!-- VIEW 9: ADMIN DESIGNATION MANAGEMENT -->
+    <!-- VIEW 10: ADMIN DESIGNATION MANAGEMENT -->
     <section id="view-admin-designations" class="view-section hidden">
       <div class="section-header">
         <h2 class="section-title">Designation Management</h2>
@@ -1186,7 +1185,7 @@
       </div>
     </section>
 
-    <!-- VIEW 10: ADMIN REGISTRATION FIELDS MANAGEMENT -->
+    <!-- VIEW 11: ADMIN REGISTRATION FIELDS MANAGEMENT -->
     <section id="view-admin-fields" class="view-section hidden">
       <div class="section-header">
         <h2 class="section-title">Registration Form Fields</h2>
@@ -1235,7 +1234,7 @@
     </section>
   </main>
 
-  <footer class="dev-footer">
+  <footer class="dev-footer" id="dev-footer-note">
     Dev: Mohamed Ashraf MP &middot; 9037150023
   </footer>
 
@@ -1351,9 +1350,6 @@
   <!-- Toast Container -->
   <div id="toast" class="toast hidden"></div>
 
-  <!-- =====================================================================
-       APPLICATION JAVASCRIPT (SECTIONS 3 TO 13)
-       ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -1373,10 +1369,8 @@
       uploadBytes,
       getDownloadURL
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+    import { createMahalluChatModule } from "./chat-module.js";
 
-    /* =====================================================================
-       SECTION 3: FIREBASE CONFIGURATION
-       ===================================================================== */
     const firebaseConfig = {
       apiKey: "AIzaSyA73QbS9n4UePYHQHXPb4LQfQgPCWYH-7k",
       authDomain: "chilavil-mahallu.firebaseapp.com",
@@ -1387,205 +1381,28 @@
       measurementId: "G-W8RECSY9Y1"
     };
 
-    /* =====================================================================
-       SECTION 4: FIREBASE INITIALIZATION
-       ===================================================================== */
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const storage = getStorage(app);
-
-    /* Exact Programme Schedule Extracted from Attached PDF (1 program.pdf) */
-    const PDF_SEED_PROGRAMMES = [
-      {
-        id: "pdf-1",
-        title: "ആരവം (ഉദ്ഘാടന സമ്മേളനം & പദ്ധതി അവതരണം)",
-        date: "2026-12-12",
-        dateLabel: "12/12/2026",
-        time: "6.30 PM",
-        speaker: "സയ്യിദ് ജലാലുദ്ദീൻ ജീലാനി വൈലത്തൂർ, അബ്ദുൽ ഹഫീള് അഹ്സനി ആറ്റുപുറം, ഷമീർ ഇർഫാനി",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "ദുആ: സയ്യിദ് സക്കരിയ ജീലാനി | സ്വാഗതം: അബ്ദുൽ മജീദ് സഖാഫി എം പി | അധ്യക്ഷൻ: കെ കെ മുഹമ്മദ് കുട്ടി മുസ്‌ലിയാർ പാലക്കൽ | ഉദ്ഘാടനം: സയ്യിദ് ജലാലുദ്ദീൻ ജീലാനി വൈലത്തൂർ | സംസാരം: അബ്ദുൽ ഹഫീള് അഹ്സനി ആറ്റുപുറം | പദ്ധതി അവതരണം: ഷമീർ ഇർഫാനി | നന്ദി: സഈദ് ഫാളിലി മണ്ണാരക്കൽ",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-2",
-        title: "സിയാറത്ത്",
-        date: "2026-12-18",
-        dateLabel: "18/12/2026",
-        time: "4.15 PM",
-        speaker: "നേതൃത്വം: സയ്യിദ് സൈനുൽ ആബിദീൻ ജീലാനി ഇട്ടിലാക്കൽ",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "നേതൃത്വം: സയ്യിദ് സൈനുൽ ആബിദീൻ ജീലാനി ഇട്ടിലാക്കൽ",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-3",
-        title: "പതാകജാഥ",
-        date: "2026-12-18",
-        dateLabel: "18/12/2026",
-        time: "4.30 PM",
-        speaker: "മഹല്ല് നേതൃത്വം",
-        venue: "ചിലവിൽ ജുമാ മസ്ജിദ് - സയ്യിദ് അലി ബാഫഖി നഗർ",
-        description: "ചിലവിൽ ജുമാ മസ്ജിദ് മുതൽ സയ്യിദ് അലി ബാഫഖി നഗർ വരെ പതാകജാഥ.",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-4",
-        title: "പതാക ഉയർത്തൽ",
-        date: "2026-12-18",
-        dateLabel: "18/12/2026",
-        time: "5.00 PM",
-        speaker: "കെ കെ മുഹമ്മദ് കുട്ടി മുസ്‌ലിയാർ പാലക്കൽ, ബഷീർ അഹ്സനി വടശ്ശേരി",
-        venue: "സയ്യിദ് അലി ബാഫഖി നഗർ",
-        description: "പതാക ഉയർത്തൽ: കെ കെ മുഹമ്മദ് കുട്ടി മുസ്‌ലിയാർ പാലക്കൽ | സംസാരം: ബഷീർ അഹ്സനി വടശ്ശേരി",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-5",
-        title: "കുട്ടികളുടെ സമ്മേളനം",
-        date: "2026-12-19",
-        dateLabel: "19/12/2026",
-        time: "TBA",
-        speaker: "മഹല്ല് നേതൃത്വം",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "കുട്ടികളുടെ സമ്മേളനം (19/12/2026 - 26/12/2026).",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-6",
-        title: "പ്രഭാത സവാരി",
-        date: "2026-12-20",
-        dateLabel: "20/12/2026",
-        time: "Morning",
-        speaker: "നേതൃത്വം: സയ്യിദ് ജലാലുദ്ദീൻ ജീലാനി വൈലത്തൂർ",
-        venue: "വൈലത്തൂർ - ഇട്ടിലാക്കൽ",
-        description: "വൈലത്തൂർ ഇട്ടിലാക്കൽ പ്രഭാത സവാരി. നേതൃത്വം: സയ്യിദ് ജലാലുദ്ദീൻ ജീലാനി വൈലത്തൂർ.",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-7",
-        title: "പ്രൊഫഷണൽ മീറ്റ്",
-        date: "2026-12-25",
-        dateLabel: "25/12/2026",
-        time: "6.00 AM",
-        speaker: "ഹനീഫ മാസ്റ്റർ, ഡോക്ടർ ശുഹൈബ് തങ്ങൾ",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "ദുആ: അബ്ബാസ് സഖാഫി പറമ്പിൽ മുകൾ | സ്വാഗതം: ഇസ്മായിൽ എംപി | അധ്യക്ഷൻ: അബ്ദുസ്സലാം മണ്ണാരക്കൽ | ഉദ്ഘാടനം: ഹനീഫ മാസ്റ്റർ | സംസാരം: ഡോക്ടർ ശുഹൈബ് തങ്ങൾ | നന്ദി: ശുഐബ് എം പി",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-8",
-        title: "മുതഅല്ലിം സംഗമം",
-        date: "2026-12-25",
-        dateLabel: "25/12/2026",
-        time: "6.30 PM",
-        speaker: "മുഹമ്മദലി സഖാഫി ബദരിയാ നഗർ, അബ്ദു റഹീം അഹ്സനി, അബ്ദു റഊഫ് ഫാളിലി",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "മുഹമ്മദലി സഖാഫി ബദരിയാ നഗർ | ദുആ: സയ്യിദ് ജലാലുദ്ദീൻ ഇട്ടിലാക്കൽ | അധ്യക്ഷൻ: ഉമർ സഖാഫി | ഉദ്ഘാടനം: അബ്ദു റഹീം അഹ്സനി | സംസാരം: അബ്ദു റഊഫ് ഫാളിലി | നന്ദി: അനസ് മുസ്ലിയാർ ചിലവിൽ",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-9",
-        title: "കർഷക സമ്മേളനം",
-        date: "2026-12-26",
-        dateLabel: "26/12/2026",
-        time: "6.30 PM",
-        speaker: "സുധീഷ് കൃഷി ഓഫീസർ (AST), അയ്യൂബ് താനാളൂർ",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "ദുആ: അലി മുസ്ലിയാർ | സ്വാഗതം: ഖാലിദ് മണ്ണാറക്കൽ | അധ്യക്ഷൻ: ബി സൈതലവി ഹാജി | ഉദ്ഘാടനം: സുധീഷ് കൃഷി ഓഫീസർ (AST) | സംസാരം: അയ്യൂബ് താനാളൂർ | നന്ദി: ഷാഫി ഫിർദൗസി ചിലവിൽ",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-10",
-        title: "പ്രവാസി വെർച്യൽ കോൺഫ്രൻസ്",
-        date: "2026-12-28",
-        dateLabel: "28/12/2026",
-        time: "4.00 PM",
-        speaker: "അധ്യക്ഷൻ: സയ്യിദ് സകരിയ ജീലാനി വൈലത്തൂർ",
-        venue: "Virtual / Online",
-        description: "സ്വാഗതം: സ്വവാഫ് കെ കെ | അധ്യക്ഷൻ: സയ്യിദ് സകരിയ ജീലാനി വൈലത്തൂർ | നന്ദി: യൂനുസ് മാസ്റ്റർ",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-11",
-        title: "പൈതൃക സമ്മേളനം",
-        date: "2026-12-28",
-        dateLabel: "28/12/2026",
-        time: "6.30 PM",
-        speaker: "ഉസ്മാൻ സഖാഫി മൂത്തേടം, മുഹമ്മദ് കുട്ടി മുസ്‌ലിയാർ പാലക്കൽ",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "ദുആ: ഇബ്രാഹിം അൽ ഹസനി ഇട്ടിലാക്കൽ | സ്വാഗതം: ബഷീർ ഖാസിമി | അധ്യക്ഷൻ: മുഹമ്മദ് കുട്ടി മുസ്‌ലിയാർ പാലക്കൽ | സംസാരം: ഉസ്മാൻ സഖാഫി മൂത്തേടം | നന്ദി: നൗഷാദ് അത്താണിക്കൽ",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-12",
-        title: "സൗഹൃദ സംഗമം",
-        date: "2026-12-29",
-        dateLabel: "29/12/2026",
-        time: "4.00 PM",
-        speaker: "ആർ കോമുക്കുട്ടി, കുഞ്ഞു കുണ്ടിലങ്ങാടി",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "സ്വാഗതം: അബ്ദുസ്സലാം മണ്ണാരക്കൽ | അധ്യക്ഷൻ: സി കെ മുജീബ് ഹാജി | ഉദ്ഘാടനം: ആർ കോമുക്കുട്ടി | സംസാരം: കുഞ്ഞു കുണ്ടിലങ്ങാടി | നന്ദി: സി കെ മുത്തു",
-        posterUrl: "",
-        published: true
-      },
-      {
-        id: "pdf-13",
-        title: "പൊതുസമ്മേളനം",
-        date: "2026-12-29",
-        dateLabel: "29/12/2026",
-        time: "6.30 PM",
-        speaker: "മുഖ്യപ്രഭാഷണം: വടശ്ശേരി ഹസൻ മുസ്‌ലിയാർ | ഉദ്ഘാടനം: കെ കെ അബ്ദുറഹ്മാൻ മുസ്‌ലിയാർ",
-        venue: "ചിലവിൽ മഹല്ല്",
-        description: "ദുആ: സയ്യിദ് കെ പി എച്ച് തങ്ങൾ | സ്വാഗതം: ഷമീർ ഇർഫാനി | അധ്യക്ഷൻ: സയ്യിദ് ജലാലുദ്ദീൻ ജീലാനി വൈലത്തൂർ | ഉദ്ഘാടനം: കെ കെ അബ്ദുറഹ്മാൻ മുസ്‌ലിയാർ | മുഖ്യപ്രഭാഷണം: വടശ്ശേരി ഹസൻ മുസ്‌ലിയാർ | നന്ദി: അബ്ദുസ്സലാം ഇട്ടിലാക്കൽ",
-        posterUrl: "",
-        published: true
-      }
-    ];
-
-    const DEFAULT_UNITS = [
-      { id: "vailathur", name: "Vailathur", active: true },
-      { id: "athanikkal", name: "Athanikkal", active: true },
-      { id: "ittilakkal", name: "Ittilakkal", active: true },
-      { id: "chilavil", name: "Chilavil", active: true },
-      { id: "mannarakkal", name: "Mannarakkal", active: true },
-      { id: "naisarippadi", name: "Naisarippadi", active: true }
-    ];
-
-    const DEFAULT_DESIGNATIONS = [
-      { id: "ssf", name: "SSF", active: true },
-      { id: "sys", name: "SYS", active: true },
-      { id: "kmj", name: "KMJ", active: true }
-    ];
-
-    const DEFAULT_ADMIN_CRED = {
-      username: "admin",
-      password: "admin@360",
-      active: true
-    };
 
     const state = {
       userProfile: null,
       isAdmin: false,
       currentView: "home",
       selectedDate: "ALL",
-      programmes: [...PDF_SEED_PROGRAMMES],
-      units: [...DEFAULT_UNITS],
-      designations: [...DEFAULT_DESIGNATIONS],
+      seedData: null,
+      programmes: [],
+      units: [],
+      designations: [],
       regFields: [],
       allUsers: []
     };
+
+    const chatModule = createMahalluChatModule({
+      db,
+      getState: () => state,
+      onToast: showToast
+    });
 
     function showToast(msg, duration = 3400) {
       const el = document.getElementById("toast");
@@ -1603,15 +1420,54 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* =====================================================================
-       SECTION 5: AUTHENTICATION FUNCTIONS (FIRESTORE ADMIN CREDENTIALS)
-       ===================================================================== */
+    /* Load Separated Data from mahallu360-data.json */
+    async function loadStaticJsonData() {
+      try {
+        const res = await fetch("./mahallu360-data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.seedData = data;
+        state.programmes = Array.isArray(data.programmes) ? [...data.programmes] : [];
+        state.units = Array.isArray(data.defaultUnits) ? [...data.defaultUnits] : [];
+        state.designations = Array.isArray(data.defaultDesignations) ? [...data.defaultDesignations] : [];
+
+        if (data.appInfo) {
+          document.getElementById("header-app-name").textContent = data.appInfo.name || "MAHALLU 360";
+          document.getElementById("header-app-sub").textContent = data.appInfo.subtitle || "";
+          document.getElementById("hero-org").textContent = data.appInfo.organization || "";
+          document.getElementById("hero-title").textContent = data.appInfo.subtitle || "";
+          document.getElementById("hero-dates").textContent = data.appInfo.dates || "";
+          document.getElementById("hero-venue").textContent = data.appInfo.mainVenue || "";
+          document.getElementById("hero-units-count").textContent = `${state.units.length} Mahallu Units`;
+          if (data.appInfo.developerNote) {
+            document.getElementById("dev-footer-note").textContent = data.appInfo.developerNote;
+          }
+        }
+
+        const annList = document.getElementById("home-announcements-list");
+        if (annList && Array.isArray(data.announcements)) {
+          annList.innerHTML = data.announcements
+            .map((a) => `<li><strong>${escapeHtml(a.dateTime)}:</strong> ${escapeHtml(a.text)}</li>`)
+            .join("");
+        }
+      } catch (err) {
+        console.error("Failed to load mahallu360-data.json:", err);
+        showToast("Warning: Could not load mahallu360-data.json");
+      }
+    }
+
+    /* Admin Authentication via Firestore */
     async function ensureDefaultAdminCredentialInFirestore() {
+      const fallbackAdmin = state.seedData?.defaultAdmin || {
+        username: "admin",
+        password: "admin@360",
+        active: true
+      };
       try {
         const adminRef = doc(db, "admin_credentials", "primary_admin");
         const snap = await getDoc(adminRef);
         if (!snap.exists()) {
-          await setDoc(adminRef, DEFAULT_ADMIN_CRED);
+          await setDoc(adminRef, fallbackAdmin);
         }
       } catch (err) {
         console.warn("Admin credential seed note:", err.message);
@@ -1649,18 +1505,16 @@
       try {
         await ensureDefaultAdminCredentialInFirestore();
         const adminSnap = await getDoc(doc(db, "admin_credentials", "primary_admin"));
-        const cred = adminSnap.exists() ? adminSnap.data() : DEFAULT_ADMIN_CRED;
+        const fallbackAdmin = state.seedData?.defaultAdmin || { username: "admin", password: "admin@360", active: true };
+        const cred = adminSnap.exists() ? adminSnap.data() : fallbackAdmin;
 
-        if (
-          cred.active !== false &&
-          username === cred.username &&
-          password === cred.password
-        ) {
+        if (cred.active !== false && username === cred.username && password === cred.password) {
           state.isAdmin = true;
           sessionStorage.setItem("mahallu360_admin_auth", "true");
           e.target.reset();
           updateNavigation();
           updateHeroCta();
+          chatModule.refresh();
           await loadAdminData();
           showToast("Admin portal unlocked!");
           navigate("admin-dashboard");
@@ -1681,13 +1535,12 @@
       sessionStorage.removeItem("mahallu360_admin_auth");
       updateNavigation();
       updateHeroCta();
+      chatModule.refresh();
       showToast("Signed out of Admin Portal.");
       navigate("home");
     };
 
-    /* =====================================================================
-       SECTION 6: REGISTRATION FUNCTIONS (SIMPLE & PUBLIC)
-       ===================================================================== */
+    /* Public Registration */
     function renderCustomRegistrationFields() {
       const container = document.getElementById("custom-reg-fields-container");
       const activeFields = state.regFields.filter((f) => f.active !== false);
@@ -1727,8 +1580,7 @@
 
       const customData = {};
       document.querySelectorAll(".custom-reg-input").forEach((input) => {
-        const key = input.dataset.customKey;
-        customData[key] = input.value.trim();
+        customData[input.dataset.customKey] = input.value.trim();
       });
 
       btn.disabled = true;
@@ -1763,6 +1615,7 @@
         updateNavigation();
         updateHeroCta();
         renderProfile();
+        chatModule.refresh();
         showToast("Registration successful! Welcome to MAHALLU 360.");
         e.target.reset();
         navigate("profile");
@@ -1775,9 +1628,7 @@
       }
     };
 
-    /* =====================================================================
-       SECTION 7: PROGRAMME FUNCTIONS
-       ===================================================================== */
+    /* Programme Schedule */
     async function loadProgrammes() {
       try {
         const snap = await getDocs(collection(db, "programmes"));
@@ -1788,7 +1639,7 @@
           state.programmes = cloudItems;
         }
       } catch (err) {
-        console.warn("Using seed schedule:", err.message);
+        console.warn("Using JSON seed schedule:", err.message);
       }
       renderProgrammes();
     }
@@ -1882,9 +1733,7 @@
       document.getElementById("prog-detail-modal").classList.add("hidden");
     };
 
-    /* =====================================================================
-       SECTION 8: POPUP FUNCTIONS
-       ===================================================================== */
+    /* Registration Popup */
     let popupTimer = null;
 
     function scheduleRegistrationPopup() {
@@ -1916,9 +1765,7 @@
       switchAuthTab("register");
     };
 
-    /* =====================================================================
-       SECTION 9: USER PROFILE FUNCTIONS
-       ===================================================================== */
+    /* User Profile */
     function renderProfile() {
       const container = document.getElementById("profile-content");
       if (!state.userProfile) {
@@ -1974,12 +1821,12 @@
       if (state.isAdmin) {
         cta.innerHTML = `
           <button class="btn btn-gold" onclick="navigate('admin-dashboard')">Open Admin Panel</button>
-          <button class="btn btn-outline-light" onclick="navigate('programme')">View Schedule</button>
+          <button class="btn btn-outline-light" onclick="navigate('chat')">Community Chat</button>
         `;
       } else if (state.userProfile) {
         cta.innerHTML = `
           <button class="btn btn-gold" onclick="navigate('profile')">My Member Pass</button>
-          <button class="btn btn-outline-light" onclick="navigate('programme')">View Full Schedule</button>
+          <button class="btn btn-outline-light" onclick="navigate('chat')">Community Chat</button>
         `;
       } else {
         cta.innerHTML = `
@@ -1989,9 +1836,7 @@
       }
     }
 
-    /* =====================================================================
-       SECTION 10: ADMIN DASHBOARD, USERS, PROGRAMMES & CUSTOM FIELDS
-       ===================================================================== */
+    /* Admin Dashboard, Users, Programmes & Custom Fields */
     async function loadAdminData() {
       if (!state.isAdmin) return;
       try {
@@ -2340,12 +2185,13 @@
 
     window.seedDefaultProgrammesToFirestore = async function () {
       if (!state.isAdmin) return;
+      const seedItems = state.seedData?.programmes || [];
       try {
-        for (const item of PDF_SEED_PROGRAMMES) {
+        for (const item of seedItems) {
           const { id, ...data } = item;
           await setDoc(doc(db, "programmes", id), data, { merge: true });
         }
-        showToast("PDF Schedule synced to Firestore!");
+        showToast("JSON Schedule synced to Firestore!");
         await loadProgrammes();
         renderAdminProgrammes();
       } catch (err) {
@@ -2456,9 +2302,7 @@
       }
     };
 
-    /* =====================================================================
-       SECTION 11: UNIT MANAGEMENT FUNCTIONS
-       ===================================================================== */
+    /* Unit & Designation Management */
     async function loadUnitsAndDesignations() {
       try {
         const uSnap = await getDocs(collection(db, "units"));
@@ -2473,7 +2317,7 @@
           dSnap.forEach((d) => state.designations.push({ id: d.id, ...d.data() }));
         }
       } catch (err) {
-        console.warn("Using default units/designations:", err.message);
+        console.warn("Using JSON default units/designations:", err.message);
       }
       populateDropdowns();
     }
@@ -2481,6 +2325,8 @@
     function populateDropdowns() {
       const activeUnits = state.units.filter((u) => u.active !== false);
       const activeDesigs = state.designations.filter((d) => d.active !== false);
+
+      document.getElementById("hero-units-count").textContent = `${activeUnits.length} Mahallu Units`;
 
       const unitOptions = activeUnits
         .map((u) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`)
@@ -2564,9 +2410,6 @@
       }
     };
 
-    /* =====================================================================
-       SECTION 12: DESIGNATION MANAGEMENT FUNCTIONS
-       ===================================================================== */
     function renderAdminDesignations() {
       document.getElementById("admin-desig-tbody").innerHTML = state.designations
         .map(
@@ -2632,11 +2475,13 @@
       public: [
         { id: "home", label: "Home", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>` },
         { id: "programme", label: "Programme", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>` },
+        { id: "chat", label: "Chat", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>` },
         { id: "register", label: "Register", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>` }
       ],
       registered: [
         { id: "home", label: "Home", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>` },
         { id: "programme", label: "Programme", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>` },
+        { id: "chat", label: "Chat", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>` },
         { id: "profile", label: "Profile", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>` }
       ],
       admin: [
@@ -2644,7 +2489,8 @@
         { id: "admin-users", label: "Users", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>` },
         { id: "admin-programmes", label: "Programmes", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>` },
         { id: "admin-units", label: "Units", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>` },
-        { id: "admin-fields", label: "Fields", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>` }
+        { id: "admin-fields", label: "Fields", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>` },
+        { id: "chat", label: "Chat", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>` }
       ]
     };
 
@@ -2684,9 +2530,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    /* =====================================================================
-       SECTION 13: PWA INTEGRATION
-       ===================================================================== */
+    /* PWA Integration */
     function initPwa() {
       const iconSvg = encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#064e3b"/><circle cx="256" cy="256" r="190" fill="none" stroke="#f59e0b" stroke-width="18"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="140">360</text></svg>`
@@ -2751,14 +2595,20 @@
     (async function initApp() {
       initPwa();
       updateNavigation();
-      renderProgrammes();
 
+      // 1. Load static seed JSON first
+      await loadStaticJsonData();
+      renderProgrammes();
+      populateDropdowns();
+
+      // 2. Overlay live Firestore updates if available
       await Promise.all([
         loadUnitsAndDesignations(),
         loadRegistrationFields(),
         loadProgrammes()
       ]);
 
+      // 3. Restore registered visitor session
       const savedMobile = localStorage.getItem("mahallu360_user_mobile");
       if (savedMobile) {
         try {
@@ -2772,6 +2622,7 @@
         }
       }
 
+      // 4. Restore admin session if active
       if (sessionStorage.getItem("mahallu360_admin_auth") === "true") {
         state.isAdmin = true;
         await loadAdminData();
@@ -2779,6 +2630,7 @@
 
       updateNavigation();
       updateHeroCta();
+      chatModule.mount(document.getElementById("chat-module-mount"));
       scheduleRegistrationPopup();
     })();
   </script>
